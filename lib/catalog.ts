@@ -1,10 +1,58 @@
 import type { StaticImageData } from 'next/image';
+
+// Temporary placeholder. Replace with your real photo, e.g. '/images/products/doorway-pull-up-bar-pro/gallery-1.jpg'
 const doorwayPullupBarImg = 'https://picsum.photos/seed/forge-pullup/900/900';
+
+// Builds /images/products/<product-id>/<file> so paths are never typed by hand
+export function productImg(productId: string, file: string): string {
+  return `/images/products/${productId}/${file}`;
+}
 
 export const HERO_IMAGE_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuCkzn4_UV3GFLiEiGGFpa4-M5_bYHBTVd0DatGSz_Z8SOL2ozVVNNYRfttAI4hsyQVlY-qafSmtZIdRrKTLUzZj_XEpSKD_QGrVjkSj_IpaoDJD_gF_iFwlHZXyds8vIBjgUrwsSwzSXgF91dwg27zD0cUgV_Mk95RoSF1zTxj2wDf2T8In5azUefqWODUSNArSYvUenc56HU832Pqkp4KqPF40HW1LH7Kt1DoM1GEaL5dVsfMgGgw';
 
 export type ProductCategory = 'All' | 'Bars & Rings' | 'Strength & Grip' | 'Mats & Bands';
+
+export type HighlightIcon = 'load' | 'no-drill' | 'fit' | 'grip' | 'mount';
+
+export interface ProductHighlight {
+  icon: HighlightIcon;
+  title: string;
+  desc: string;
+}
+
+export interface ProductLoadTest {
+  eyebrow: string;
+  title: string;
+  image: string;
+  imageAlt: string;
+  caption: string;
+  bulletsTitle: string;
+  bullets: string[];
+}
+
+export interface ProductLockSystem {
+  image: string;
+  imageAlt: string;
+  tag: string;
+  label: string;
+  title: string;
+  description: string;
+}
+
+export interface InstallStep {
+  title: string;
+  desc: string;
+  image: string;
+  imageAlt: string;
+}
+
+export interface ProductExercise {
+  title: string;
+  target: string;
+  image: string;
+  imageAlt: string;
+}
 
 export interface Product {
   id: string;
@@ -23,6 +71,19 @@ export interface Product {
   imageAlt: string;
   variants: string[];
   specs: { label: string; value: string }[];
+
+  // Rich product-page content (all optional)
+  gallery?: { src: string; alt: string }[];
+  badges?: string[];
+  highlights?: ProductHighlight[];
+  loadTest?: ProductLoadTest;
+  lockSystem?: ProductLockSystem;
+  techSpecs?: { label: string; value: string }[];
+  installation?: { steps: InstallStep[]; notice: string };
+  exercises?: ProductExercise[];
+  pairWith?: string[]; // ids of other products
+  kitBundleId?: string; // id of the bundle shown as the "kit" option
+  faqs?: FaqItem[];
 }
 
 export interface BundleKit {
@@ -118,6 +179,99 @@ export const PRODUCTS: Product[] = [
       { label: 'Steel Gauge', value: '2.0mm Cold-Rolled' },
       { label: 'Frame Protection', value: 'Medical Silicone Pads' },
       { label: 'Installation', value: 'Zero Drilling / 10 Sec' },
+    ],
+    badges: ['Heavy Industrial Steel', '150 kg Load Tested'],
+    gallery: [
+      { src: productImg('doorway-pull-up-bar-pro', 'gallery-1.jpg'), alt: 'Doorway Pull Up Bar Pro mounted in a doorframe' },
+      { src: productImg('doorway-pull-up-bar-pro', 'gallery-2.jpg'), alt: 'Pull up bar close-up of the foam grips' },
+      { src: productImg('doorway-pull-up-bar-pro', 'gallery-3.jpg'), alt: 'Pull up bar in a home gym setup' },
+      { src: productImg('doorway-pull-up-bar-pro', 'gallery-4.jpg'), alt: 'Pull up bar steel frame detail' },
+      { src: productImg('doorway-pull-up-bar-pro', 'gallery-5.jpg'), alt: 'Pull up bar silicone guards and hardware' },
+    ],
+    kitBundleId: 'pro-home-gym-combo',
+    highlights: [
+      { icon: 'load', title: '150 kg Tested Load', desc: '2.0mm industrial carbon steel built for heavy weighted work.' },
+      { icon: 'no-drill', title: 'Zero Screws / No Drilling', desc: 'Silicone wedge pressure clamping leaves zero wall marks.' },
+      { icon: 'fit', title: 'Fits BD Doorways (65-95cm)', desc: 'Engineered for standard Dhaka apartment doorframes.' },
+      { icon: 'grip', title: 'Sweat-Resistant EVA Grip', desc: 'Triple-layered non-absorbent foam keeps your grip secure.' },
+      { icon: 'mount', title: '10-Second Quick Mount', desc: 'Tool-free instant setup and compact storage.' },
+    ],
+    loadTest: {
+      eyebrow: 'Tension Mechanics',
+      title: 'Proven Under Maximum Load',
+      image: productImg('doorway-pull-up-bar-pro', 'load-test.jpg'),
+      imageAlt: 'Athlete performing strict pull-ups on the Forge Nation bar',
+      caption: 'Strict calisthenics load test',
+      bulletsTitle: 'Kinetic Calibration',
+      bullets: [
+        'Laser-cut reinforced triangle bracket joints',
+        '360° anti-slip silicone buffer blocks (zero wall marks)',
+        'Multi-grip positioning for wide, neutral & close grip',
+      ],
+    },
+    lockSystem: {
+      image: productImg('doorway-pull-up-bar-pro', 'lock-system.jpg'),
+      imageAlt: 'Close-up of the wedge lock clamping against a wooden door jamb',
+      tag: 'Zero-Drill Lock System',
+      label: 'Wedge Lock',
+      title: 'Bodyweight Mechanical Leverage',
+      description:
+        'The wedge geometry turns your downward pull into outward clamping pressure. The heavier your pull, the tighter it binds against the door jamb.',
+    },
+    techSpecs: [
+      { label: 'Material Grade', value: 'Carbon Steel (2.0mm Tube)' },
+      { label: 'Max Tested Load', value: '150 kg (330 lbs) Dynamic' },
+      { label: 'Frame Width Range', value: '65 cm - 95 cm (Standard BD)' },
+      { label: 'Frame Depth Needed', value: '12 cm - 21 cm' },
+      { label: 'Grip Compound', value: 'Triple-Layer High Density EVA' },
+      { label: 'Hardware Weight', value: '2.1 kg (Solid Stability)' },
+      { label: 'In The Box', value: 'Bar, 2x Silicone Guards, Hex Tool' },
+    ],
+    installation: {
+      steps: [
+        { title: 'Extend To Fit', desc: 'Telescope both ends to your doorway width.', image: productImg('doorway-pull-up-bar-pro', 'install-1.jpg'), imageAlt: 'Extending the bar to fit the doorway' },
+        { title: 'Twist Tight', desc: 'Twist the center bar until firmly locked.', image: productImg('doorway-pull-up-bar-pro', 'install-2.jpg'), imageAlt: 'Twisting the center bar tight' },
+        { title: 'Latch & Test', desc: 'Snap the safety locks down and test hang.', image: productImg('doorway-pull-up-bar-pro', 'install-3.jpg'), imageAlt: 'Latching the safety locks and test hanging' },
+      ],
+      notice:
+        'Fits solid wood (Segun, Gamari, Sheesham), concrete lintels, and steel-reinforced door jambs. Not suitable for hollow PVC bathroom doors or frameless glass.',
+    },
+    exercises: [
+      { title: 'Wide-Grip Pullups', target: 'Lats & Back V-Taper', image: productImg('doorway-pull-up-bar-pro', 'exercise-wide-pullups.jpg'), imageAlt: 'Wide-grip pullups' },
+      { title: 'Close-Grip Chins', target: 'Biceps & Inner Chest', image: productImg('doorway-pull-up-bar-pro', 'exercise-close-chins.jpg'), imageAlt: 'Close-grip chin-ups' },
+      { title: 'Hanging Raises', target: 'Core & Lower Abs', image: productImg('doorway-pull-up-bar-pro', 'exercise-hanging-raises.jpg'), imageAlt: 'Hanging leg raises' },
+      { title: 'Floor Deficit', target: 'Deep Chest Stretch', image: productImg('doorway-pull-up-bar-pro', 'exercise-floor-deficit.jpg'), imageAlt: 'Deficit push-ups on the floor' },
+    ],
+    pairWith: [
+      'heavy-duty-push-up-bars',
+      'heavy-resistance-bands-set',
+      'metal-hand-grips',
+    ],
+    faqs: [
+      {
+        id: 'pb-faq-1',
+        question: 'Will this scratch or dent my wooden door frame?',
+        answer:
+          'No. The contact points use high-density silicone cushions, so the bar protects polished wood and painted frames from dents and scuffs. No drilling or screws.',
+      },
+      {
+        id: 'pb-faq-2',
+        question: 'Can I do weighted pullups or muscle-ups safely?',
+        answer:
+          'The bar is tested to 150 kg total load. Start with bodyweight, check the lock after each set, and make sure your doorframe is solid wood or concrete before adding weight.',
+      },
+      {
+        id: 'pb-faq-3',
+        question: 'Can I inspect the parcel before paying cash on delivery?',
+        answer:
+          'Yes. We offer open-box delivery nationwide. Check the bar and accessories with the rider, and pay only when you are satisfied.',
+      },
+      {
+        id: 'pb-faq-4',
+        question: 'What is your exchange and return policy?',
+        answer:
+          'Every order has our 7-day exchange guarantee. If there is a manufacturing flaw, a missing piece, or a fit issue with your doorframe, message us on WhatsApp and we will send a replacement.',
+      },
     ],
   },
   {
@@ -450,3 +604,9 @@ export function getBundleById(id: string): BundleKit | undefined {
 export function formatBDT(amount: number): string {
   return `৳${amount.toLocaleString('en-US')}`;
 }
+
+export const DELIVERY_INFO = {
+  dhaka: { label: 'Inside Dhaka', time: '24-48 Hours', courier: 'Pathao Express' },
+  outside: { label: 'Outside Dhaka', time: '3-4 Business Days', courier: 'Steadfast Courier' },
+  priceNote: 'Free delivery, included in the price',
+};
