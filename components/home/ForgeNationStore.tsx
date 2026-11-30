@@ -1,12 +1,12 @@
-import AnnouncementBar from './home/AnnouncementBar';
-import HeroSection from './home/HeroSection';
-import TrustStrip from './home/TrustStrip';
-import ProductsSection from './home/ProductsSection';
-import KitsSection from './home/KitsSection';
-import WhyTrainAtHome from './home/WhyTrainAtHome';
-import ChallengeBanner from './home/ChallengeBanner';
-import ReviewsSection from './home/ReviewsSection';
-import ReelsSection from './home/ReelsSection';
+import AnnouncementBar from './AnnouncementBar';
+import HeroSection from './HeroSection';
+import TrustStrip from './TrustStrip';
+import ProductsSection from './ProductsSection';
+import KitsSection from './KitsSection';
+import WhyTrainAtHome from './WhyTrainAtHome';
+import ChallengeBanner from './ChallengeBanner';
+import ReviewsSection from './ReviewsSection';
+import ReelsSection from './ReelsSection';
 
 export default function ForgeNationStore() {
   return (
