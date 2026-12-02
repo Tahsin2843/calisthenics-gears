@@ -1,6 +1,6 @@
 import AnnouncementBar from "./home/AnnouncementBar"
 import HeroSection from "./home/HeroSection"
-import TrustStrip from "./home/TrustStrip"
+
 import ProductsSection from "./home/ProductsSection"
 import KitsSection from "./home/KitsSection"
 import WhyTrainAtHome from "./home/WhyTrainAtHome"
@@ -19,7 +19,7 @@ export default function ForgeNationStore() {
       <main className="flex-1 flex flex-col w-full pt-14 pb-20 lg:pb-0">
         <AnnouncementBar />
         <HeroSection />
-        <TrustStrip />
+
         <ProductsSection />
         <KitsSection />
         <WhyTrainAtHome />

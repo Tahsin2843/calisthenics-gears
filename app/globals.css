@@ -12,3 +12,23 @@ html {
 
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+
+
+@theme inline {
+  --color-brand: #f25c26;
+  --color-ink: #0a0a0a;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-space-grotesk);
+}
+
+.announcement-bg {
+  background: linear-gradient(
+    90deg,
+    #f5724a,
+    #f25c26 0.01% 0.02%,
+    #e04818 26.5%,
+    #d43510 57%,
+    #ff8552
+  );
+}

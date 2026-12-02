@@ -109,7 +109,7 @@ export default function FeaturedProductCard({
                 </>
               ) : (
                 <>
-                  <ShoppingCart className="w-4 h-4" />
+                  <ShoppingCart className="w-4 h-10" />
                   <span>Order Now · Cash On Delivery</span>
                 </>
               )}
