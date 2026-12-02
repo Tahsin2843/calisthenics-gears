@@ -72,7 +72,7 @@ export default function AnnouncementBar() {
   return (
     <div
       ref={root}
-      className="announcement-bg relative flex h-[30px] select-none items-center justify-center overflow-hidden sm:h-[48px]"
+      className="announcement-bg relative flex h-[30px] select-none items-center justify-center overflow-hidden sm:h-[40px] lg:h-[32px]"
     >
       {messages.map((text) => (
         <p

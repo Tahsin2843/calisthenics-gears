@@ -44,7 +44,7 @@ export default function Navbar() {
           card,
           {
             rotationX: 180,
-            duration: 0.65,
+            duration: 1.2,
             ease: "power2.inOut",
           },
           "+=0.12",
